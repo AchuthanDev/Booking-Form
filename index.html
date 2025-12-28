@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Room Booking Form</title>
+    <style>
+        body { margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; background: #eef2f7; }
+        .form-container { width: 420px; background: #ffffff; border-radius: 10px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); margin: 4rem auto; padding: 2rem; }
+        .heading { text-align: center; font-size: 2rem; margin-bottom: 1.5rem; color: #1f2937; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.4rem; font-weight: 600; color: #374151; }
+        input, select { width: 100%; padding: 0.6rem; border-radius: 6px; border: 1px solid #d1d5db; font-size: 1rem; box-sizing: border-box; } /* Added box-sizing */
+        .submit-btn { width: 100%; padding: 0.8rem; background: #2563eb; color: #ffffff; border: none; border-radius: 6px; font-size: 1.1rem; font-weight: 600; cursor: pointer; margin-top: 1rem; transition: background 0.3s; }
+        .submit-btn:hover { background: #1d4ed8; }
+        .submit-btn:disabled { background: #9ca3af; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h1 class="heading">Book Your Room</h1>
+
+    <form id="bookingForm">
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+            <label>Check-in</label>
+            <input type="date" name="checkin" required>
+        </div>
+
+        <div class="form-group">
+            <label>Check-out</label>
+            <input type="date" name="checkout" required>
+        </div>
+
+        <div class="form-group">
+            <label>Room Type</label>
+            <select name="roomtype" required>
+                <option value="">Select room type</option>
+                <option value="Single">Single</option>
+                <option value="Double">Double</option>
+                <option value="Suite">Suite</option>
+            </select>
+        </div>
+
+        <button type="submit" id="submitBtn" class="submit-btn">Book Now</button>
+    </form>
+</div>
+
+<script>
+    // REPLACE THIS URL WITH YOUR NEW DEPLOYMENT URL
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbyFgcnw-8BZBsCRZbuRJXSJvptRGsJMSZW9Ztl8mNuGTPxIUvjJPCheZfE7xBHbIbWC/exec';
+    
+    const form = document.forms['bookingForm'];
+    const btn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      
+      // 1. Change Button Text
+      btn.innerHTML = "Booking...";
+      btn.disabled = true;
+
+      // 2. Send Data
+      fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+        .then(response => {
+            alert("Success! Your room is booked.");
+            form.reset();
+            btn.innerHTML = "Book Now";
+            btn.disabled = false;
+        })
+        .catch(error => {
+            console.error('Error!', error.message);
+            alert("Error! Please try again.");
+            btn.innerHTML = "Book Now";
+            btn.disabled = false;
+        });
+    });
+</script>
+
+</body>
+</html>
